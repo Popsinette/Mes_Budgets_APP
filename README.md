@@ -136,3 +136,14 @@ npm install -g eas-cli
 eas build --platform ios
 eas build --platform android
 ```
+
+## 📅 Planner du foyer 2027
+
+Une deuxième petite PWA, dans `public/planner/`, publiée avec l'app à l'adresse
+`https://<votre-compte>.github.io/Mes_Budgets_APP/planner/` : vue de l'année, calendrier du mois avec une pastille par
+échéance, tableau des objectifs, projets en photos et simulations.
+
+- **Installer** : ouvrir l'adresse sur le téléphone, puis « Sur l'écran d'accueil ». Elle a sa propre icône et fonctionne hors ligne.
+- **Remplir** : depuis l'icône installée, Réglages → « Reprendre mes vraies données », avec une sauvegarde JSON de Mes Budgets ou du Planner.
+- **Données** : gardées dans le navigateur de l'appareil, **sans chiffrement**. Elles ne sont pas synchronisées avec Mes Budgets.
+  Ne jamais versionner de sauvegarde : ce dépôt est public.
