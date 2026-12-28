@@ -74,3 +74,7 @@ Flux de données : écrans (`app/`) → `useLiveQuery` → repositories (`src/fe
 ## Déploiement
 
 `.github/workflows/deploy-web.yml` publie la PWA sur GitHub Pages à chaque push (injecte `experiments.baseUrl = /<repo>` dans app.json avant l'export ; `dist/404.html` = copie d'index.html pour le routage SPA).
+
+## Planner du foyer (`public/planner/`)
+
+PWA autonome (HTML / CSS / JS sans build, une page `index.html`), copiée telle quelle par l'export web et servie sous `/<repo>/planner/`. Aucun lien avec le code ni la base de l'app : état dans `localStorage` (clé `planner-foyer-v3`, garder ses clés compatibles), reprise d'une sauvegarde Mes Budgets par `imp()` (format 6 : à adapter si `BACKUP_FORMAT` change). Service worker propre (`planner/sw.js`, cache `planner-foyer-*`) : incrémenter `CACHE_NAME` quand une photo, une icône ou une police change. Les deux PWA partagent la même origine : chaque service worker ne purge que ses propres caches. Jamais de vraies données dans le dépôt (public) : l'exemple intégré est fictif.

@@ -15,7 +15,10 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then((keys) =>
+        // Seulement nos caches : le Planner (public/planner/) partage la même origine.
+        Promise.all(keys.filter((k) => k.startsWith('mes-budgets-') && k !== CACHE_NAME).map((k) => caches.delete(k))),
+      )
       .then(() => self.clients.claim()),
   );
 });
